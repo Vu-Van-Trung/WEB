@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Buddy - Trợ lý học tập thông minh</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background Elements -->
+    <div class="bg-gradient-1"></div>
+    <div class="bg-gradient-2"></div>
+
+    <header class="glass-header">
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="ri-brain-line"></i>
+            </div>
+            <span class="logo-text">AI Study Buddy</span>
+        </div>
+        <nav>
+            <button class="btn-ghost">
+                <i class="ri-book-open-line"></i> Hướng dẫn
+            </button>
+            <button class="btn-primary">
+                <i class="ri-user-line"></i> Tài khoản
+            </button>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- Upload Section -->
+        <section id="upload-section" class="hero-section">
+            <div class="hero-content">
+                <h1 class="gradient-text">Biến tài liệu thành kiến thức</h1>
+                <p class="subtitle">Tải lên bài giảng, slide hoặc tài liệu. AI sẽ tóm tắt và tạo bài ôn tập trong giây
+                    lát.</p>
+
+                <div class="upload-zone" id="drop-zone">
+                    <div class="upload-content">
+                        <div class="cloud-icon">
+                            <i class="ri-upload-cloud-2-line"></i>
+                        </div>
+                        <h3>Kéo thả tài liệu vào đây</h3>
+                        <p>Hỗ trợ PDF, DOCX, TXT (Max 50MB)</p>
+                        <button class="btn-outline">Hoặc chọn file từ máy</button>
+                        <input type="file" id="file-input" hidden>
+                    </div>
+
+                    <!-- File Preview (Hidden initially) -->
+                    <div class="file-preview hidden" id="file-preview">
+                        <div class="file-card">
+                            <div class="file-icon">
+                                <i class="ri-file-text-line"></i>
+                            </div>
+                            <div class="file-info">
+                                <span class="filename" id="filename-display">lecture_01.pdf</span>
+                                <span class="filesize">2.4 MB</span>
+                            </div>
+                            <button class="btn-icon" id="btn-remove-file"><i class="ri-close-line"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar (Hidden initially) -->
+                    <div class="processing-state hidden" id="processing-state">
+                        <div class="loading-animation">
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                        </div>
+                        <p class="processing-text">AI đang đọc và phân tích tài liệu...</p>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="progress-bar"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workspace Section (Hidden until processed) -->
+        <section id="workspace-section" class="workspace-section hidden">
+
+            <!-- Workspace Header controls -->
+            <div class="workspace-controls">
+                <div class="view-toggles">
+                    <button class="toggle-btn active" data-view="summary">
+                        <i class="ri-file-list-2-line"></i> Tóm tắt
+                    </button>
+                    <button class="toggle-btn" data-view="quiz">
+                        <i class="ri-question-answer-line"></i> Ôn tập
+                    </button>
+                </div>
+                <div class="actions">
+                    <button class="btn-ghost" onclick="location.reload()" title="Tải lên tệp mới">
+                        <i class="ri-refresh-line"></i> Tải lại
+                    </button>
+                    <button class="btn-secondary" id="btn-export">
+                        <i class="ri-download-2-line"></i> Xuất PDF
+                    </button>
+                </div>
+            </div>
+
+            <div class="workspace-grid">
+                <!-- Left Column: Source/Summary -->
+                <div class="card summary-card">
+                    <div class="card-header">
+                        <h2><i class="ri-article-line"></i> Nội dung tóm tắt</h2>
+                        <div class="card-actions">
+                            <button class="btn-icon sm"><i class="ri-fullscreen-line"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-body scrollable">
+                        <div class="markdown-content">
+                            <h3>1. Giới thiệu về Trí tuệ nhân tạo</h3>
+                            <p>AI là ngành khoa học máy tính liên quan đến việc tự động hóa các hành vi thông minh...
+                            </p>
+                            <ul>
+                                <li><strong>Học máy (Machine Learning):</strong> Máy tính tự học từ dữ liệu.</li>
+                                <li><strong>Học sâu (Deep Learning):</strong> Mạng nơ-ron nhân tạo nhiều lớp.</li>
+                            </ul>
+                            <h3>2. Các ứng dụng thực tế</h3>
+                            <p>Từ xe tự lái, trợ lý ảo đến chẩn đoán y tế, AI đang thay đổi cách chúng ta sống.</p>
+                            <div class="highlight-box">
+                                <i class="ri-lightbulb-line"></i>
+                                <span>Ý chính: AI không chỉ là code, nó là về dữ liệu và mô hình.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Quiz & Chat -->
+                <div class="card interactive-card">
+                    <div class="card-header">
+                        <div class="mode-switch">
+                            <label class="switch">
+                                <input type="checkbox" id="mode-toggle">
+                                <span class="slider round"></span>
+                            </label>
+                            <span class="mode-label" id="mode-label">Chế độ Quiz</span>
+                        </div>
+                    </div>
+
+                    <div class="card-body scrollable" id="quiz-container">
+                        <!-- Quiz View -->
+                        <div class="quiz-view">
+                            <div class="quiz-progress">
+                                <span>Câu hỏi 1/5</span>
+                                <div class="mini-progress">
+                                    <div style="width: 20%"></div>
+                                </div>
+                            </div>
+
+                            <div class="quiz-card">
+                                <div class="question">
+                                    Học máy (Machine Learning) khác với lập trình truyền thống như thế nào?
+                                </div>
+                                <div class="options">
+                                    <button class="option" onclick="selectOption(this, false)">
+                                        <span class="opt-label">A</span>
+                                        <span class="opt-text">Không có gì khác biệt.</span>
+                                    </button>
+                                    <button class="option" onclick="selectOption(this, true)">
+                                        <span class="opt-label">B</span>
+                                        <span class="opt-text">Học từ dữ liệu thay vì tuân theo quy tắc cố định.</span>
+                                    </button>
+                                    <button class="option" onclick="selectOption(this, false)">
+                                        <span class="opt-label">C</span>
+                                        <span class="opt-text">Chỉ chạy trên siêu máy tính.</span>
+                                    </button>
+                                    <button class="option" onclick="selectOption(this, false)">
+                                        <span class="opt-label">D</span>
+                                        <span class="opt-text">Yêu cầu phần cứng lượng tử.</span>
+                                    </button>
+                                </div>
+                                <div class="quiz-feedback hidden">
+                                    <div class="feedback-msg success">
+                                        <i class="ri-check-line"></i> Chính xác! ML dựa vào dữ liệu để đưa ra dự đoán.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="btn-primary full-width mt-4">Câu tiếp theo <i
+                                    class="ri-arrow-right-line"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
